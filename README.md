@@ -85,6 +85,10 @@ python ./mainwindow.py
 
 Support most **text base** file types, **Word/ODT**, **EPUB** and **text-embedded PDF**.
 
+Single Mode streams text from EPUB, DOCX, and ODT to reduce peak memory.
+EPUB and ODT preserve the reading order of text around inline elements.
+See the [extraction benchmark notes](./tests/document_extraction_benchmarks.md) for measurements and reproduction steps.
+
 1. Paste the text or open a file you wish to convert (file/text drag and drop are supported).
 2. Select the desired conversion configuration (e.g., Simplified to Traditional).
 3. Click the **Process** button to see the results.
@@ -116,7 +120,7 @@ This project is licensed under the MIT License. See the [LICENSE](./LICENSE) fil
 ## Acknowledgements
 
 - [OpenCC](https://github.com/BYVoid/OpenCC) for the Chinese text conversion lexicon.
-- [opencc-pyo3](https://github.com/laisuk/opencc_pyo3) High performance PyO3 Python implementation of OpenCC for
+- [opencc-pyo3](https://github.com/laisuk/opencc_pyo3) High performance PyO3 Python implementation of `OpenCC` for
   Chinese text
   conversion.
 - [PySide6](https://wiki.qt.io/Qt_for_Python) Python bindings for the Qt cross-platform application and UI framework.

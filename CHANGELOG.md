@@ -15,7 +15,14 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
   system theme updates, and palette refreshes for open widgets. About dialog text
   now follows the active theme palette.
 
+### Changed
+
+- Streamed EPUB, DOCX, and ODT single-mode text extraction to reduce peak memory.
+
 ### Fixed
+
+- Preserved EPUB and ODT mixed-content reading order and inline whitespace.
+- Kept EPUB text after skipped elements and preserved unknown entities literally.
 
 - Pinned Nuitka to `4.2.2` after reproducing document-opening crashes with
   `4.3` on Python `3.13.16` / PySide6 `6.12.0`. A compiled GUI diagnostic exited
