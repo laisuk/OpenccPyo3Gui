@@ -98,7 +98,6 @@ See the [extraction benchmark notes](./tests/document_extraction_benchmarks.md) 
 ### Batch Mode
 
 ![image02](./assets/image02.png)
-![image03](./assets/image03.png)
 
 Support most **text base** file types, **Office documents** (`.docx`, `.xlsx`, `.pptx`, `.odt`, `.ods`, `.odp`),  
 **EPUB** (`.epub`) and **Text-Embedded PDF**.
@@ -108,6 +107,11 @@ Support most **text base** file types, **Office documents** (`.docx`, `.xlsx`, `
 3. Set the output folder.
 4. Tick and enable `Convert Filename in batch mode` at \<File\> menu if needed.
 5. Click the **Process** button to begin batch conversion.
+
+### Custom Dictionary
+
+
+![image03](./assets/image03.png)
 
 ---
 
