@@ -7,7 +7,7 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
 
 ---
 
-## \[1.3.0] - Unreleased
+## \[1.2.0] - 2026-11-30
 
 ### Added
 
@@ -18,6 +18,7 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
 ### Changed
 
 - Streamed EPUB, DOCX, and ODT single-mode text extraction to reduce peak memory.
+- Updated `opencc-pyo3` to `v0.12.2`.
 
 ### Fixed
 
@@ -90,17 +91,9 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
 
 ---
 
-## \[1.2.0] - 2026-05-25
-
-## Changed
-
-- Update `opencc-pyo3` to v0.9.0
-
----
-
 ## \[1.1.0] - 2026-04-29
 
-## Changed
+### Changed
 
 - Update `opencc-pyo3` to v0.8.12
 
@@ -112,6 +105,6 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
 
 - Initial release of `OpenccPyo3Gui` for `opencc-pyo3`.
 - High performance Python OpenCC-compatible engine for Traditional and Simplified Chinese text conversion.
-- Supported standard OpenCC configs:
+- Supported standard `OpenCC` configs:
     - `s2t`, `s2tw`, `s2twp`, `s2hk`, `t2s`, `tw2s`, `tw2sp`, `hk2s`, `jp2t`, `t2jp`
 - Support conversion of plain text, Office documents, Epub and PDF extracted text.
