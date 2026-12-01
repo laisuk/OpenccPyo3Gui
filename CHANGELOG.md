@@ -7,6 +7,21 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
 
 ---
 
+## \[1.2.1] - Unreleased
+
+### Changed
+
+- Updated dictionary data.
+- Streamed EPUB, DOCX, and ODT text extraction to reduce peak memory.
+
+### Fixed
+
+- Preserved EPUB and ODT mixed-content reading order and inline whitespace.
+- Kept EPUB text after skipped elements and preserved unknown entities literally.
+- Fixed handling of invalid GB18030 four-byte sequences.
+
+---
+
 ## \[1.2.0] - 2026-11-30
 
 ### Added
