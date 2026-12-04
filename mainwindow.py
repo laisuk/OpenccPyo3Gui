@@ -31,7 +31,6 @@ from openxml_module.epub_helper import (
     is_epub,
     extract_epub_all_text,
 )
-from helpers.cjk_encoding_detector import detect_cjk_encoding
 from helpers.plain_text_encoding import decode_plain_text
 from helpers.theme import initialize as initialize_theme, normalize_mode
 from helpers.find_replace_dialog import FindReplaceDialog
@@ -86,18 +85,6 @@ def read_version_file() -> str:
         pass
 
     return "0.0.0"
-
-
-_ENCODING_ALIASES = {
-    "utf-8": "utf-8-sig",
-    "big5": "cp950",
-    "shift_jis": "cp932",
-}
-
-
-def _detect_text_encoding(data: bytes) -> str:
-    encoding = detect_cjk_encoding(data).encoding or "utf-8-sig"
-    return _ENCODING_ALIASES.get(encoding, encoding)
 
 
 class MainWindow(QMainWindow):
@@ -938,12 +925,8 @@ class MainWindow(QMainWindow):
             with open(filename, "rb") as f:
                 data = f.read()
 
-            self._current_text_encoding = _detect_text_encoding(data)
-
-            contents = data.decode(
-                self._current_text_encoding,
-                errors="replace",
-            )
+            contents, encoding = decode_plain_text(data, auto_detect=True)
+            self._current_text_encoding = encoding
             self._load_text_to_editor(filename, contents)
 
         except (OSError, UnicodeError, ValueError) as e:
@@ -1210,7 +1193,6 @@ class MainWindow(QMainWindow):
                     contents, encoding = decode_plain_text(
                         Path(file_path).read_bytes(),
                         self.ui.actionAutoDetectCjkEncoding.isChecked(),
-                        preview=True,
                     )
                 label = (
                     f"File preview ({encoding})"
@@ -1218,7 +1200,7 @@ class MainWindow(QMainWindow):
                     else "File preview"
                 )
                 self.ui.statusbar.showMessage(f"{label}: {file_path}")
-            except UnicodeDecodeError:
+            except UnicodeError:
                 contents = "❌ Not a valid text file"  # Already initialized, but good to explicitly handle for clarity
                 self.ui.statusbar.showMessage(f"{file_path}: Not a valid text file.")
             except FileNotFoundError:  # Add this to handle non-existent files
@@ -1326,6 +1308,8 @@ class MainWindow(QMainWindow):
             ("Shift-JIS / CP932", "cp932"),
             ("UTF-16 LE", "utf-16le"),
             ("UTF-16 BE", "utf-16be"),
+            ("UTF-32 LE", "utf-32le"),
+            ("UTF-32 BE", "utf-32be"),
         )
 
         group = QActionGroup(menu)
@@ -1364,26 +1348,12 @@ class MainWindow(QMainWindow):
             with open(filename, "rb") as f:
                 data = f.read()
 
-            encoding = _detect_text_encoding(data)
+            contents, encoding = decode_plain_text(data, auto_detect=True)
             self._current_text_encoding = encoding
-
-            contents = data.decode(
-                encoding,
-                errors="replace",
-            )
-
             self._load_text_to_editor(filename, contents)
+            self.statusBar().showMessage(f"Detected text encoding: {encoding}")
 
-            if encoding is not None:
-                self.statusBar().showMessage(
-                    f"Detected text encoding: {encoding}"
-                )
-            else:
-                self.statusBar().showMessage(
-                    "Text encoding could not be detected; using UTF-8."
-                )
-
-        except OSError as ex:
+        except (OSError, UnicodeError) as ex:
             self.statusBar().showMessage(
                 f"Failed to reload file: {ex}"
             )
@@ -1400,6 +1370,8 @@ class MainWindow(QMainWindow):
         try:
             with open(filename, "r", encoding=encoding) as f:
                 contents = f.read()
+            if encoding in ("utf-32le", "utf-32be") and contents.startswith("\ufeff"):
+                contents = contents[1:]
 
             self._current_text_encoding = encoding
             self._load_text_to_editor(filename, contents)
