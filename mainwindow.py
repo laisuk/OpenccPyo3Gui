@@ -121,7 +121,6 @@ class MainWindow(QMainWindow):
                 lambda checked=False, mode=theme_mode: self._set_theme(mode)
             )
 
-
         # Editor font
         font_string = settings.value("editor/font", "", type=str)
         if isinstance(font_string, str) and font_string:

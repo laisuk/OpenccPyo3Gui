@@ -12,6 +12,7 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
 ### Changed
 
 - Updated dictionary data.
+- Switched CJK encoding auto-detection to the native Rust detector in `opencc-pyo3` 0.12.3.
 - Streamed EPUB, DOCX, and ODT text extraction to reduce peak memory.
 
 ### Fixed

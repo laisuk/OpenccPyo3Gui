@@ -133,7 +133,7 @@ Use the **Dictionary** tab to configure one or more files, in order:
 
 Configured rows are retained between sessions. Remove the configured files and apply again to restore the default
 dictionaries. Custom dictionary file support requires a compatible `opencc-pyo3` version (`>=0.11.0`; the current
-project requirements specify `>=0.12.0`).
+project requirements specify `>=0.12.3`).
 
 ## Conversion configurations
 
