@@ -7,12 +7,16 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
 
 ---
 
-## \[1.2.1] - Unreleased
+## [1.2.1] - 2026-12-18
+
+### Added
+
+- UI: Added a setting for Startup Conversion Mode. ([#1](https://github.com/laisuk/OpenccPyo3Gui/issues/1))
 
 ### Changed
 
 - Updated dictionary data.
-- Switched CJK encoding auto-detection to the native Rust detector in `opencc-pyo3` 0.12.3.
+- Switched CJK encoding auto-detection to the native Rust detector in `opencc-pyo3` 0.12.4.
 - Streamed EPUB, DOCX, and ODT text extraction to reduce peak memory.
 
 ### Fixed
@@ -24,7 +28,7 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
 
 ---
 
-## \[1.2.0] - 2026-11-30
+## [1.2.0] - 2026-11-30
 
 ### Added
 
@@ -108,7 +112,7 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
 
 ---
 
-## \[1.1.0] - 2026-04-29
+## [1.1.0] - 2026-04-29
 
 ### Changed
 
@@ -116,7 +120,7 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
 
 ---
 
-## \[1.0.0] – 2025-09-05
+## [1.0.0] – 2025-09-05
 
 ### Added
 

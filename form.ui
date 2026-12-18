@@ -489,7 +489,7 @@
                     <string>Source</string>
                    </property>
                    <property name="alignment">
-                    <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+                    <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
                    </property>
                    <property name="margin">
                     <number>3</number>
@@ -555,7 +555,7 @@
                     <string/>
                    </property>
                    <property name="alignment">
-                    <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+                    <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
                    </property>
                    <property name="margin">
                     <number>1</number>
@@ -861,7 +861,7 @@
                     <string>Destination</string>
                    </property>
                    <property name="alignment">
-                    <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+                    <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
                    </property>
                    <property name="margin">
                     <number>3</number>
@@ -1531,14 +1531,6 @@
    </layout>
   </widget>
   <widget class="QMenuBar" name="menubar">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>1120</width>
-     <height>26</height>
-    </rect>
-   </property>
    <widget class="QMenu" name="menuFile">
     <property name="title">
      <string>File</string>
@@ -1564,8 +1556,18 @@
        <normaloff>:/images/resource/icons8-theme-48.png</normaloff>:/images/resource/icons8-theme-48.png</iconset>
      </property>
     </widget>
+    <widget class="QMenu" name="menuStartupConversionMode">
+     <property name="title">
+      <string>Startup Conversion Mode</string>
+     </property>
+     <property name="icon">
+      <iconset resource="resource.qrc">
+       <normaloff>:/images/resource/jianfan.png</normaloff>:/images/resource/jianfan.png</iconset>
+     </property>
+    </widget>
     <addaction name="actionConvertFilename"/>
     <addaction name="actionAutoDetectCjkEncoding"/>
+    <addaction name="menuStartupConversionMode"/>
     <addaction name="separator"/>
     <addaction name="actionAddPdfPageHeader"/>
     <addaction name="actionCompactPdfText"/>
