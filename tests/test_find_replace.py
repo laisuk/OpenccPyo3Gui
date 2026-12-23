@@ -16,8 +16,8 @@ class FindReplaceTests(unittest.TestCase):
     def setUpClass(cls):
         cls.app = QApplication.instance() or QApplication([])
         cls.settings_dir = tempfile.TemporaryDirectory()
-        QSettings.setDefaultFormat(QSettings.IniFormat)
-        QSettings.setPath(QSettings.IniFormat, QSettings.UserScope, cls.settings_dir.name)
+        QSettings.setDefaultFormat(QSettings.Format.IniFormat)
+        QSettings.setPath(QSettings.Format.IniFormat, QSettings.Scope.UserScope, cls.settings_dir.name)
         cls.app.setOrganizationName('FindReplaceTests')
         cls.app.setApplicationName('FindReplaceTests')
 
@@ -103,6 +103,7 @@ class FindReplaceTests(unittest.TestCase):
         destination.setPlainText('cat destination cat')
         window.show_find_replace(True)
         dialog = window._find_replace_dialog
+        assert dialog is not None
         self.addCleanup(dialog.close)
         dialog.find_edit.setText('cat')
         dialog.replace_edit.setText('dog')

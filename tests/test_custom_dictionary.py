@@ -23,7 +23,11 @@ class CustomDictionaryTests(unittest.TestCase):
         cls.app = QApplication.instance() or QApplication([])
         cls.settings_dir = tempfile.TemporaryDirectory()
         QSettings.setDefaultFormat(QSettings.Format.IniFormat)
-        QSettings.setPath(QSettings.Format.IniFormat, QSettings.Scope.UserScope, cls.settings_dir.name)
+        QSettings.setPath(
+            QSettings.Format.IniFormat,
+            QSettings.Scope.UserScope,
+            cls.settings_dir.name,
+        )
         cls.app.setOrganizationName("DictionaryTests")
         cls.app.setApplicationName("DictionaryTests")
 
@@ -51,7 +55,9 @@ class CustomDictionaryTests(unittest.TestCase):
         self.assertEqual(self.window.ui.tbDestination.toPlainText(), "自訂詞庫")
         active = self.window.converter
         with patch("mainwindow.QMessageBox.warning"):
-            self.window.apply_custom_dictionaries([dict(self.row, path=str(self.root / "missing.txt"))])
+            self.window.apply_custom_dictionaries([
+                dict(self.row, path=str(self.root / "missing.txt")),
+            ])
         self.assertIs(self.window.converter, active)
         self.window._batch_thread = object()
         self.window.apply_custom_dictionaries([])
@@ -86,18 +92,27 @@ class CustomDictionaryTests(unittest.TestCase):
         widget = self.window.dictionary_widget
         tab_index = self.window.ui.tabWidget.indexOf(self.window.dictionary_tab)
         self.assertFalse(self.window.ui.tabWidget.tabIcon(tab_index).isNull())
-        self.assertEqual(self.window.ui.tabWidget.tabText(tab_index), "Dictionary（字典）")
+        self.assertEqual(
+            self.window.ui.tabWidget.tabText(tab_index),
+            "Dictionary（字典）",
+        )
         layout = self.window.dictionary_tab.layout()
         assert layout is not None
         first_item = layout.itemAt(0)
         assert first_item is not None
         self.assertIs(first_item.widget(), widget)
-        title = next(label for label in widget.findChildren(QLabel) if label.text() == "Custom Dictionary")
+        title = next(
+            label for label in widget.findChildren(QLabel) if
+                label.text() == "Custom Dictionary"
+        )
         self.assertTrue(title.font().bold())
         self.assertEqual(title.font().pointSize(), widget.font().pointSize() + 2)
         self.assertEqual(widget.status.objectName(), "dictionaryStatus")
         self.assertIn("border-radius: 12px", widget.status.styleSheet())
-        self.assertEqual(widget.table.horizontalHeader().sectionResizeMode(2), QHeaderView.ResizeMode.Stretch)
+        self.assertEqual(
+            widget.table.horizontalHeader().sectionResizeMode(2),
+            QHeaderView.ResizeMode.Stretch,
+        )
         add = widget.findChild(QPushButton, "dictionaryAdd")
         assert isinstance(add, QPushButton)
         self.assertEqual(add.text(), "＋ Add Custom Dictionary")
@@ -120,16 +135,25 @@ class CustomDictionaryTests(unittest.TestCase):
         source.write_text("自定义词典", encoding="utf-8")
         docx = self.root / "source.docx"
         with zipfile.ZipFile(docx, "w") as archive:
-            archive.writestr("word/document.xml",
-                             '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:t>自定义词典</w:t></w:document>')
+            archive.writestr(
+                "word/document.xml",
+                '<w:document '
+                'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006'
+                '/main"><w:t>自定义词典</w:t></w:document>',
+            )
         output = self.root / "output"
-        worker = BatchWorker([str(source), str(docx)], output, self.window.converter,
-                             "s2t", False, False, False, False, False)
+        worker = BatchWorker(
+            [str(source), str(docx)], output, self.window.converter,
+            "s2t", False, False, False, False, False,
+        )
         errors = []
         worker.error.connect(errors.append)
         worker.run()
         self.assertEqual(errors, [])
-        self.assertEqual((output / "source_s2t.txt").read_text(encoding="utf-8"), "自訂詞庫")
+        self.assertEqual(
+            (output / "source_s2t.txt").read_text(encoding="utf-8"),
+            "自訂詞庫",
+        )
         with zipfile.ZipFile(output / "source_s2t.docx") as archive:
             self.assertIn("自訂詞庫", archive.read("word/document.xml").decode("utf-8"))
 

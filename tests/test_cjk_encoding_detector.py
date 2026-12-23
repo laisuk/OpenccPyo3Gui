@@ -12,7 +12,10 @@ class TestPlainTextEncoding(unittest.TestCase):
         )
         for encoding, text in fixtures:
             with self.subTest(encoding=encoding):
-                self.assertEqual((text, encoding), decode_plain_text(text.encode(encoding), True))
+                self.assertEqual(
+                    (text, encoding),
+                    decode_plain_text(text.encode(encoding), True),
+                )
 
     def test_unicode_boms_are_stripped(self):
         for codec, bom, detected in (
@@ -24,13 +27,19 @@ class TestPlainTextEncoding(unittest.TestCase):
         ):
             with self.subTest(codec=codec):
                 data = bom + "ABC\r\n中文\r日本語".encode(codec)
-                self.assertEqual(("ABC\n中文\n日本語", detected), decode_plain_text(data, True))
+                self.assertEqual(
+                    ("ABC\n中文\n日本語", detected),
+                    decode_plain_text(data, True),
+                )
 
     def test_bomless_unicode(self):
         for encoding in ("utf-8", "utf-16le", "utf-16be"):
             with self.subTest(encoding=encoding):
                 text = "Hello! 中文"
-                self.assertEqual((text, encoding), decode_plain_text(text.encode(encoding), True))
+                self.assertEqual(
+                    (text, encoding),
+                    decode_plain_text(text.encode(encoding), True),
+                )
 
     def test_empty_and_ascii(self):
         self.assertEqual(("", "utf-8"), decode_plain_text(b"", True))
