@@ -18,18 +18,18 @@ class BatchWorker(QObject):
     error = Signal(str)
 
     def __init__(
-            self,
-            files: list[str],
-            out_dir: Path,
-            converter,
-            config: str,
-            is_punctuation: bool,
-            add_pdf_page_header: bool,
-            auto_reflow_pdf: bool,
-            compact_pdf: bool,
-            convert_filename: bool,
-            parent: Optional[QObject] = None,
-            auto_detect_cjk_encoding: bool = False,
+        self,
+        files: list[str],
+        out_dir: Path,
+        converter,
+        config: str,
+        is_punctuation: bool,
+        add_pdf_page_header: bool,
+        auto_reflow_pdf: bool,
+        compact_pdf: bool,
+        convert_filename: bool,
+        parent: Optional[QObject] = None,
+        auto_detect_cjk_encoding: bool = False,
     ) -> None:
         super().__init__(parent)
         self._files = [Path(p) for p in files]
@@ -82,7 +82,12 @@ class BatchWorker(QObject):
         base = file_path.stem
 
         # filename conversion
-        basename = self._converter.convert(base, self._is_punctuation) if self.convert_filename else base
+        basename = (
+            self._converter.convert(
+                base,
+                self._is_punctuation,
+            ) if self.convert_filename else base
+        )
         out_dir = self._out_dir
 
         # PDF
@@ -98,7 +103,7 @@ class BatchWorker(QObject):
                 str(output),
                 ext_no_dot,
                 office_text_converter=lambda text: self._converter.convert(
-                    text, self._is_punctuation
+                    text, self._is_punctuation,
                 ),
                 keep_font=True,
             )
@@ -111,10 +116,12 @@ class BatchWorker(QObject):
         # Plain text
         try:
             input_text, encoding = decode_plain_text(
-                file_path.read_bytes(), self._auto_detect_cjk_encoding
+                file_path.read_bytes(), self._auto_detect_cjk_encoding,
             )
         except UnicodeError as e:
-            self.error.emit(f"{idx}: {file_path} -> Cannot detect or decode text encoding: {e}")
+            self.error.emit(
+                f"{idx}: {file_path} -> Cannot detect or decode text encoding: {e}",
+            )
             return
 
         if self._auto_detect_cjk_encoding:
@@ -132,7 +139,13 @@ class BatchWorker(QObject):
         else:
             self.log.emit(f"{idx}: {file_path} -> Skip: Not text or valid file.")
 
-    def _process_pdf(self, idx: int, total: int, file_path: Path, basename: str) -> None:
+    def _process_pdf(
+        self,
+        idx: int,
+        total: int,
+        file_path: Path,
+        basename: str,
+    ) -> None:
         from pdf_module.pdf_helper import extract_pdf_text_core
         add_header = self._add_pdf_page_header
         auto_reflow = self._auto_reflow_pdf

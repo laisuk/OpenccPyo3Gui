@@ -7,7 +7,6 @@ from xml.etree.ElementTree import ParseError
 
 import openxml_module._xml_stream as _xml_stream
 
-
 _MARKUP_END = {"<!--": "-->", "<![CDATA[": "]]>", "<?": "?>"}
 _MARKUP = re.compile(r"<!--|<!\[CDATA\[|<\?|<!(?i:DOCTYPE)")
 _DTD_TOKEN = re.compile(r"""<!--|<\?|['"\[\]>]|<!-?$|<$""")
@@ -117,7 +116,7 @@ def xhtml_chunks(stream):
                 if start != -1:
                     suffix = data[start:]
                     if any(opener.startswith(suffix) for opener in _MARKUP_END) or (
-                        "<!DOCTYPE".startswith(suffix.upper())
+                            "<!DOCTYPE".startswith(suffix.upper())
                     ):
                         pending = suffix
                         stop = start
